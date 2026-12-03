@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- Options for the measured interface and the speedtest, written into
+  `sindan.conf` at start: `iftype`, `devname`, `wlan_scan_devname` (scan the
+  Wi-Fi neighbourhood on a separate, unassociated interface while diagnosing
+  over e.g. Ethernet), `do_speedtest`, `st_srvs`, `st_interval` (at most one
+  iNonius speedtest per interval; default 3600 s, 0 = every run).
+- `metrics` (default on): SINDAN's iNonius speedtest result is also written as
+  Prometheus textfile metrics to `/share/sindan/metrics/sindan_speedtest.prom`.
+  The perfSONAR Testpoint add-on's node_exporter serves that directory, so the
+  archive pulls these with the host metrics.
+- `push_*` (default off): a push agent sends `/share/sindan/metrics` to the
+  archive's OpenSearch (`prometheus_node`) for hosts the archive cannot poll.
+- Install `jq` and `python3` explicitly.
+
 ## 0.2.0
 
 - Drop perfSONAR support: the `mode` option (SINDAN server upload only), the

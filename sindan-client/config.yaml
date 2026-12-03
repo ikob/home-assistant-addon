@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.2.0"
+version: "0.3.0"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -12,15 +12,47 @@ init: false
 host_network: true
 privileged:
   - NET_ADMIN
+# /share/sindan/metrics: Prometheus textfile metrics, read by the node_exporter
+# of the perfSONAR Testpoint add-on (pulled by the archive with its host metrics).
+map:
+  - share:rw
 options:
   url_campaign: http://fluentd.sindan-net.com:8888/sindan.log_campaign
   url_sindan: http://fluentd.sindan-net.com:8888/sindan.log
   verbose: false
   ssh4_srvs: fluentd.sindan-net.com
   ssh6_srvs: fluentd.sindan-net.com
+  iftype: Wi-Fi
+  devname: wlan0
+  wlan_scan_devname: ""
+  do_speedtest: true
+  st_srvs: "https://api.inonius.net/"
+  st_interval: 3600
+  metrics: true
+  push_agent: false
+  push_url: ""
+  push_meta_id: ""
+  push_user: ""
+  push_password: ""
+  push_insecure: true
+  push_interval: 60
 schema:
   url_campaign: url
   url_sindan: url
   verbose: bool
   ssh4_srvs: str
   ssh6_srvs: str
+  iftype: list(Wi-Fi|Ethernet|WWAN)
+  devname: str
+  wlan_scan_devname: "str?"
+  do_speedtest: bool
+  st_srvs: str
+  st_interval: "int(0,)"
+  metrics: bool
+  push_agent: bool
+  push_url: "str?"
+  push_meta_id: "str?"
+  push_user: "str?"
+  push_password: "password?"
+  push_insecure: bool
+  push_interval: "int(10,)"
