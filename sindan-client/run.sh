@@ -48,6 +48,5 @@ bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::c
 # Measurement loop (produces log/*.json) and upload to the SINDAN server.
 /app/sindan-loop.sh 1>/dev/null 2>/dev/null &
 /app/sendlog-loop.sh &
-/app/push-loop.sh &
 
 tail -f /dev/null

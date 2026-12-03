@@ -19,7 +19,6 @@ RUN apt-get update && apt-get install -y \
     dnsutils \
     curl \
     jq \
-    python3 \
     chromium-browser \
     npm
 
@@ -38,8 +37,5 @@ RUN chmod a+x /app/sindan-loop.sh
 
 ADD sendlog-loop.sh /app/sendlog-loop.sh
 RUN chmod a+x /app/sendlog-loop.sh
-
-ADD push-loop.sh /app/push-loop.sh
-RUN chmod a+x /app/push-loop.sh
 
 CMD [ "/run.sh" ]

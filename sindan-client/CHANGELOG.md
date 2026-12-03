@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Drop the push agent (`push_*` options) again: pushing host metrics is
+  transport, which belongs on the perfSONAR side (perfSONAR Testpoint add-on),
+  not in SINDAN. This add-on only writes the metrics to `/share/sindan/metrics`.
+
 ## 0.3.0
 
 - Options for the measured interface and the speedtest, written into
