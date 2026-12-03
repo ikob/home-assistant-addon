@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3
+
+- Wi-Fi lock in `/share/sindan/lock` (SINDAN `WLAN_LOCK_DIR`): SINDAN's Wi-Fi
+  scan and the speedtests on a Wi-Fi interface hold it, and so does the
+  perfSONAR Testpoint add-on's Wi-Fi exporter, so a scan (which stalls traffic
+  for seconds) never runs during a speedtest on the same radio.
+
 ## 0.3.2
 
 - `st_extra_devnames` (default empty): comma-separated interfaces (e.g.

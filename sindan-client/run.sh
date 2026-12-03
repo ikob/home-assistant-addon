@@ -35,6 +35,9 @@ set_conf ST_SRVS "$(bashio::config 'st_srvs')"
 set_conf ST_INTERVAL "$(bashio::config 'st_interval')"
 # Also measure the ST_SRVS bound to these interfaces (metrics only).
 set_conf ST_EXTRA_DEVNAMES "$(bashio::config 'st_extra_devnames' '')"
+# Wi-Fi locks shared with the perfSONAR Testpoint add-on's Wi-Fi exporter:
+# scans and Wi-Fi speedtests on one radio never overlap.
+set_conf WLAN_LOCK_DIR /share/sindan/lock
 # Persistent, so an add-on restart does not trigger an extra speedtest.
 set_conf ST_STAMPFILE /data/sindan_speedtest.stamp
 if bashio::config.true 'metrics'; then
