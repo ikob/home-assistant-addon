@@ -33,6 +33,8 @@ set_conf WLAN_SCAN_DEVNAME "$(bashio::config 'wlan_scan_devname' '')"
 set_conf DO_SPEEDTEST "$(bashio::config.true 'do_speedtest' && echo yes || echo no)"
 set_conf ST_SRVS "$(bashio::config 'st_srvs')"
 set_conf ST_INTERVAL "$(bashio::config 'st_interval')"
+# Also measure the ST_SRVS bound to these interfaces (metrics only).
+set_conf ST_EXTRA_DEVNAMES "$(bashio::config 'st_extra_devnames' '')"
 # Persistent, so an add-on restart does not trigger an extra speedtest.
 set_conf ST_STAMPFILE /data/sindan_speedtest.stamp
 if bashio::config.true 'metrics'; then
@@ -43,7 +45,7 @@ else
   rm -f "${METRICS_DIR}/sindan_speedtest.prom"
 fi
 bashio::log.info "IFTYPE=$(bashio::config 'iftype') DEVNAME=$(bashio::config 'devname') WLAN_SCAN_DEVNAME=$(bashio::config 'wlan_scan_devname' '')"
-bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s, metrics=$(bashio::config 'metrics') (${METRICS_DIR})"
+bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s extra=$(bashio::config 'st_extra_devnames' ''), metrics=$(bashio::config 'metrics') (${METRICS_DIR})"
 
 # Measurement loop (produces log/*.json) and upload to the SINDAN server.
 /app/sindan-loop.sh 1>/dev/null 2>/dev/null &

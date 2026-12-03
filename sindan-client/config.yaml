@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.3.1"
+version: "0.3.2"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -28,6 +28,7 @@ options:
   do_speedtest: true
   st_srvs: "https://api.inonius.net/"
   st_interval: 3600
+  st_extra_devnames: ""
   metrics: true
 schema:
   url_campaign: url
@@ -41,4 +42,5 @@ schema:
   do_speedtest: bool
   st_srvs: str
   st_interval: "int(0,)"
+  st_extra_devnames: "str?"
   metrics: bool

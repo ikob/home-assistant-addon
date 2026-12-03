@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2
+
+- `st_extra_devnames` (default empty): comma-separated interfaces (e.g.
+  `wlan0`) on which the same `st_srvs` are also measured, bound to the
+  interface, right after SINDAN's own speedtest. Metrics only, the SINDAN
+  logs are unchanged. The interface must be up and configured by someone
+  else (for example a measurement-only Wi-Fi that does not carry the default
+  route).
+- The speedtest metrics carry an `interface` label (`devname` for SINDAN's
+  own run).
+
 ## 0.3.1
 
 - Drop the push agent (`push_*` options) again: pushing host metrics is
