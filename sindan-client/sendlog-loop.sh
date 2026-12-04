@@ -1,12 +1,12 @@
 #!/usr/bin/with-contenv bashio
-
-export URL_CAMPAIGN=$(bashio::config 'url_campaign')
-export URL_SINDAN=$(bashio::config 'url_sindan')
-export SSH4_SRVS=$(bashio::config 'ssh4_srvs')_ed25519
-export SSH6_SRVS=$(bashio::config 'ssh6_srvs')_ed25519
-
-while true
-do
-/app/sindan-client/linux/sendlog.sh
-sleep 300
+# sendlog.sh every 300 s: results (log/*.json, kept in /data/log) to the
+# SINDAN server; a file is removed once it was accepted.
+cd /app/sindan-client/linux || exit 1
+while true; do
+  ./sendlog.sh
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    bashio::log.warning "sendlog.sh exited with ${rc}"
+  fi
+  sleep 300
 done

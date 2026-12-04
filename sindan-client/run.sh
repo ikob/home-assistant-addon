@@ -1,32 +1,44 @@
 #!/usr/bin/with-contenv bashio
+# SINDAN Client add-on. sindan-client is in the image (/app/sindan-client,
+# commit in REF); this writes sindan.conf from the add-on options and starts
+# the measurement and upload loops.
 
-export URL_CAMPAIGN=$(bashio::config 'url_campaign')
-export URL_SINDAN=$(bashio::config 'url_sindan')
+SINDAN=/app/sindan-client/linux
+CONF="${SINDAN}/sindan.conf"
+METRICS_DIR=/share/sindan/metrics
 
-bashio::log.info "SINDAN add-on starting"
-bashio::log.info "URL_CAMPAIGN=${URL_CAMPAIGN}"
-bashio::log.info "URL_SINDAN=${URL_SINDAN}"
+bashio::log.info "SINDAN client $(cat /app/sindan-client/common/VERSION 2>/dev/null || echo '?')" \
+                 "(sindan-client $(cut -c1-12 /app/sindan-client/REF 2>/dev/null || echo '?'))"
+if [ ! -x "${SINDAN}/sindan.sh" ] || [ ! -x "${SINDAN}/bin/inonius_v3cli" ]; then
+  bashio::exit.nok "sindan-client is missing from the image (${SINDAN})"
+fi
 
-# Fetch the SINDAN client from the repo.
-cd /app
-git clone -b opensearch --depth 1 https://github.com/ikob/sindan-client.git && \
-cd sindan-client/linux
-./install.sh
-ln -sf /app/sindan.conf /app/sindan-client/linux/sindan.conf
-cd /app
-
-# Apply the add-on options to sindan.conf (its values are readonly, so they
-# are rewritten in the file, not overridden in the environment).
+# sindan.conf: the example of this sindan-client commit, with the add-on
+# options set in it (its values are readonly, so they are rewritten in the
+# file, not overridden in the environment).
+cp "${SINDAN}/sindan.conf.example" "${CONF}" || bashio::exit.nok "cannot write ${CONF}"
 set_conf() {
   local line
   line="readonly $1=$(printf '%q' "$2")"
-  if grep -q "^readonly $1=" /app/sindan.conf; then
-    sed -i "s|^readonly $1=.*|$(printf '%s' "$line" | sed 's/[&|\\]/\\&/g')|" /app/sindan.conf
+  if grep -q "^readonly $1=" "${CONF}"; then
+    sed -i "s|^readonly $1=.*|$(printf '%s' "$line" | sed 's/[&|\\]/\\&/g')|" "${CONF}"
   else
-    echo "$line" >> /app/sindan.conf
+    echo "$line" >> "${CONF}"
   fi
 }
-METRICS_DIR=/share/sindan/metrics
+# SSH targets are <FQDN>_<keytype>; a plain host name gets ed25519.
+ssh_srv() {
+  case "$1" in
+    *_*) echo "$1" ;;
+    "") echo "" ;;
+    *) echo "$1_ed25519" ;;
+  esac
+}
+set_conf URL_CAMPAIGN "$(bashio::config 'url_campaign')"
+set_conf URL_SINDAN "$(bashio::config 'url_sindan')"
+set_conf VERBOSE "$(bashio::config.true 'verbose' && echo yes || echo no)"
+set_conf SSH4_SRVS "$(ssh_srv "$(bashio::config 'ssh4_srvs')")"
+set_conf SSH6_SRVS "$(ssh_srv "$(bashio::config 'ssh6_srvs')")"
 set_conf IFTYPE "$(bashio::config 'iftype')"
 set_conf DEVNAME "$(bashio::config 'devname')"
 set_conf WLAN_SCAN_DEVNAME "$(bashio::config 'wlan_scan_devname' '')"
@@ -37,6 +49,7 @@ set_conf ST_INTERVAL "$(bashio::config 'st_interval')"
 set_conf ST_EXTRA_DEVNAMES "$(bashio::config 'st_extra_devnames' '')"
 # Wi-Fi locks shared with the perfSONAR Testpoint add-on's Wi-Fi exporter:
 # scans and Wi-Fi speedtests on one radio never overlap.
+mkdir -p /share/sindan/lock
 set_conf WLAN_LOCK_DIR /share/sindan/lock
 # Persistent, so an add-on restart does not trigger an extra speedtest.
 set_conf ST_STAMPFILE /data/sindan_speedtest.stamp
@@ -47,11 +60,19 @@ else
   set_conf PROM_TEXTFILE_DIR ""
   rm -f "${METRICS_DIR}/sindan_speedtest.prom"
 fi
+
+# Logs not yet sent survive a restart.
+mkdir -p /data/log
+rm -rf "${SINDAN}/log"
+ln -s /data/log "${SINDAN}/log"
+
+if [ ! -d "/sys/class/net/$(bashio::config 'devname')" ]; then
+  bashio::log.warning "interface $(bashio::config 'devname') not found (option devname; wired Raspberry Pi: end0)"
+fi
 bashio::log.info "IFTYPE=$(bashio::config 'iftype') DEVNAME=$(bashio::config 'devname') WLAN_SCAN_DEVNAME=$(bashio::config 'wlan_scan_devname' '')"
 bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s extra=$(bashio::config 'st_extra_devnames' ''), metrics=$(bashio::config 'metrics') (${METRICS_DIR})"
+bashio::log.info "upload to $(bashio::config 'url_sindan')"
 
-# Measurement loop (produces log/*.json) and upload to the SINDAN server.
-/app/sindan-loop.sh 1>/dev/null 2>/dev/null &
+/app/sindan-loop.sh &
 /app/sendlog-loop.sh &
-
-tail -f /dev/null
+wait

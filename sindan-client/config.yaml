@@ -1,13 +1,10 @@
 name: SINDAN-client
-version: "0.3.3"
+version: "0.4.0"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
   - aarch64
   - amd64
-  - armhf
-  - armv7
-  - i386
 init: false
 host_network: true
 privileged:
@@ -22,8 +19,8 @@ options:
   verbose: false
   ssh4_srvs: fluentd.sindan-net.com
   ssh6_srvs: fluentd.sindan-net.com
-  iftype: Wi-Fi
-  devname: wlan0
+  iftype: Ethernet
+  devname: end0
   wlan_scan_devname: ""
   do_speedtest: true
   st_srvs: "https://api.inonius.net/"

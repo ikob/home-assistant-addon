@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0
+
+- sindan-client is built into the image at a fixed commit (b09cfd9, branch
+  `ant`: upstream SINDAN merged, common/ layout) with the iNonius CLI v0.0.8
+  (checksum checked); a start no longer clones GitHub, and a new commit
+  reaches the sensors only with a new add-on version.
+- Defaults `iftype: Ethernet`, `devname: end0` (wired Raspberry Pi); a missing
+  interface is reported at start.
+- `verbose`, `ssh4_srvs`, `ssh6_srvs`, `url_*` now go into sindan.conf
+  (verbose and the SSH targets had no effect before).
+- Errors of sindan.sh/sendlog.sh are in the add-on log (the output of
+  sindan.sh was discarded); results not yet sent are kept in `/data/log`.
+- sindan.conf comes from the client's sindan.conf.example (the add-on's own
+  copy, and crontab, are removed).
+- Architectures aarch64 and amd64 (build.yaml); chromium, npm and puppeteer
+  removed. DOCS.md added.
+
 ## 0.3.3
 
 - Wi-Fi lock in `/share/sindan/lock` (SINDAN `WLAN_LOCK_DIR`): SINDAN's Wi-Fi
