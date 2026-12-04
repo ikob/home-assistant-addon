@@ -5,7 +5,7 @@ ARG BUILD_ARCH
 # sindan-client (github.com/ikob/sindan-client, branch ant) and the iNonius
 # speedtest CLI are fixed at build time: a new commit reaches the sensors only
 # with a new add-on version, and a start needs no GitHub.
-ARG SINDAN_REF=577eed2a79ba06f0d65c7299b9a3f1cd06ec478b
+ARG SINDAN_REF=e56918cb633edfb5f70319dc68cac3dcdf1dffc1
 ARG V3CLI_VERSION=v0.0.8
 ARG V3CLI_SHA256_aarch64=3183a349b5dc4b4f48c420eea205f74bc00944ec6ae20173f06f51e34256fbc2
 ARG V3CLI_SHA256_amd64=e37f429ae7b0592ed38e23af1d61b9372f9ebf5d2414a62a6eeab069a751ba41

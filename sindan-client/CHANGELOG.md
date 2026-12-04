@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.5
+
+- With the Wi-Fi link, a link that gets no DHCP lease is diagnosed as an
+  IPv4 autoconf failure (it was reported as v4ifconf TBD and success).
+  sindan-client: DHCP4_LEASE_FILE set means DHCP even before a lease exists.
+
 ## 0.5.4
 
 - Wi-Fi link: `wifi_link_security` (dropdown EAP-TLS, PEAP, PSK) replaces
