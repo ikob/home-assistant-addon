@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1
+
+- Only the add-on that released the Wi-Fi link's interface from
+  NetworkManager hands it back (marker in /data): with the link off, this
+  add-on no longer takes the interface from the perfSONAR Testpoint add-on
+  that uses it (same scripts as Testpoint 0.1.20).
+
 ## 0.5.0
 
 - Measurement Wi-Fi link (EAP-TLS): `wifi_link` and `wifi_link_*` options,
