@@ -89,7 +89,9 @@ table and rule priority, default 600).
 Paste the certificates and the key as PEM: the file as it is, from the
 `-----BEGIN` line to the `-----END` line. The fields are one line (Home
 Assistant has no multi-line text box for add-on options), so the line breaks
-disappear when pasted; that is expected, the add-on restores them. An
+disappear when pasted; that is expected, the add-on restores them. A
+binary (DER) `.cer` must be converted first:
+`openssl x509 -inform der -in file.cer`. An
 encrypted key must be PKCS#8 (`-----BEGIN ENCRYPTED PRIVATE KEY-----`;
 `openssl pkcs8 -topk8`). The options are in Home Assistant backups; protect
 them (the key stays encrypted with its password).
