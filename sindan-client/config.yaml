@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.4.0"
+version: "0.5.0"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -9,6 +9,13 @@ init: false
 host_network: true
 privileged:
   - NET_ADMIN
+  - NET_RAW
+# The measurement Wi-Fi link (wifi_link) releases its interface from the
+# host's NetworkManager over the host D-Bus.
+host_dbus: true
+# Seconds Supervisor waits on stop: the Wi-Fi link hands the interface back
+# to NetworkManager (HA default 10).
+timeout: 60
 # /share/sindan/metrics: Prometheus textfile metrics, read by the node_exporter
 # of the perfSONAR Testpoint add-on (pulled by the archive with its host metrics).
 map:
@@ -27,6 +34,7 @@ options:
   st_interval: 3600
   st_extra_devnames: ""
   metrics: true
+  wifi_link: false
 schema:
   url_campaign: url
   url_sindan: url
@@ -41,3 +49,14 @@ schema:
   st_interval: "int(0,)"
   st_extra_devnames: "str?"
   metrics: bool
+  wifi_link: bool
+  wifi_link_interface: "str?"
+  wifi_link_ssid: "str?"
+  wifi_link_identity: "str?"
+  wifi_link_ca_cert: "str?"
+  wifi_link_client_cert: "str?"
+  wifi_link_private_key: "password?"
+  wifi_link_private_key_password: "password?"
+  wifi_link_domain_suffix_match: "str?"
+  wifi_link_metric: "int(1,)?"
+  wifi_link_table: "int(1,)?"

@@ -1,0 +1,91 @@
+configuration:
+  iftype:
+    name: Interface type
+    description: Type of the interface that is diagnosed (not used with the Wi-Fi link).
+  devname:
+    name: Interface
+    description: >-
+      Interface that is diagnosed, e.g. end0 (wired Raspberry Pi) or wlan0
+      (not used with the Wi-Fi link).
+  wlan_scan_devname:
+    name: Wi-Fi scan interface
+    description: >-
+      Optional. Wi-Fi interface whose neighbourhood is scanned when the
+      diagnosed interface is not Wi-Fi.
+  do_speedtest:
+    name: Speedtest
+    description: iNonius speedtest at most every st_interval seconds.
+  st_srvs:
+    name: Speedtest endpoints
+    description: Comma separated iNonius endpoints.
+  st_interval:
+    name: Speedtest interval
+    description: Minimum seconds between speedtests (0 = every run). Default 3600.
+  st_extra_devnames:
+    name: Extra speedtest interfaces
+    description: >-
+      Optional, comma separated. The same endpoints measured bound to these
+      interfaces too (metrics only).
+  metrics:
+    name: Metrics
+    description: Write the speedtest metrics to /share/sindan/metrics.
+  url_sindan:
+    name: Result upload URL
+    description: SINDAN server (fluentd) that receives the results.
+  url_campaign:
+    name: Campaign upload URL
+    description: SINDAN server (fluentd) that receives the campaign records.
+  ssh4_srvs:
+    name: SSH server (IPv4)
+    description: Host whose SSH host key is checked over IPv4 (<host> or <host>_<keytype>).
+  ssh6_srvs:
+    name: SSH server (IPv6)
+    description: Host whose SSH host key is checked over IPv6 (<host> or <host>_<keytype>).
+  verbose:
+    name: Verbose
+    description: Show every measurement in the add-on log (default: only errors).
+  wifi_link:
+    name: Wi-Fi measurement link
+    description: >-
+      Associate a Wi-Fi interface with EAP-TLS and diagnose it with SINDAN
+      (IFTYPE Wi-Fi on that interface; the tests are bound to it, it never
+      becomes the default route). Needs the SSID, identity, certificates and
+      key below. Do not switch it on in the perfSONAR Testpoint add-on for the
+      same interface.
+  wifi_link_interface:
+    name: Wi-Fi link interface
+    description: >-
+      Default wlan0. Must not be the interface Home Assistant itself uses.
+  wifi_link_ssid:
+    name: Wi-Fi link SSID
+  wifi_link_identity:
+    name: EAP identity
+  wifi_link_ca_cert:
+    name: CA certificate (PEM)
+    description: >-
+      Paste the PEM file as it is, from the -----BEGIN line to the -----END
+      line. This field is a single line (Home Assistant has no multi-line text
+      box here), so the line breaks disappear when pasted; that is expected,
+      the add-on restores them.
+  wifi_link_client_cert:
+    name: Client certificate (PEM)
+    description: >-
+      Paste the PEM file as it is, from -----BEGIN to -----END; the line breaks
+      lost in this one-line field are restored.
+  wifi_link_private_key:
+    name: Private key (PEM)
+    description: >-
+      Paste the PEM key as it is, from -----BEGIN to -----END; the line breaks
+      lost in this one-line field are restored. An encrypted key must be
+      PKCS#8 (-----BEGIN ENCRYPTED PRIVATE KEY-----; openssl pkcs8 -topk8).
+  wifi_link_private_key_password:
+    name: Private key password
+  wifi_link_domain_suffix_match:
+    name: RADIUS server name
+    description: Expected name of the RADIUS server certificate, e.g. radius.example.org
+  wifi_link_metric:
+    name: Route metric
+    description: Metric of the Wi-Fi link's routes (above the wired one). Default 600.
+  wifi_link_table:
+    name: Routing table
+    description: Table and rule priority of the source rule. Default 600.

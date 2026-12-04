@@ -57,10 +57,45 @@ ed25519 when no key type is given).
 ### `verbose`
 Show the measurement output in the add-on log (default off: only errors).
 
+## Measurement Wi-Fi link (EAP-TLS)
+
+With `wifi_link` on, the add-on associates `wifi_link_interface` (default
+`wlan0`) with an 802.1X (EAP-TLS) network and SINDAN diagnoses that link
+instead of `iftype`/`devname`. The link never becomes the host's default
+route (wired stays preferred: route metric `wifi_link_metric`, default 600),
+so the tests are bound to it (`BIND_DEVNAME`: ping, traceroute, curl and the
+speedtest on the interface, DNS and port checks from its address; the SSH
+host key check cannot be bound and follows the routing table). The name
+servers and the DHCP lease SINDAN checks are the link's own.
+
+Home Assistant OS cannot do EAP-TLS itself (its wpa_supplicant has no EAP),
+so wpa_supplicant and udhcpc run in the add-on, and the interface is
+released from the host's NetworkManager while the add-on runs (host D-Bus)
+and handed back when it stops. The mechanism is the same as the Wi-Fi link
+of the perfSONAR Testpoint add-on: switch it on in only one of the two for
+the same interface, and not on the interface Home Assistant itself uses.
+
+Settings (shown under **Show unused optional configuration options**):
+`wifi_link_ssid`, `wifi_link_identity`, `wifi_link_ca_cert`,
+`wifi_link_client_cert`, `wifi_link_private_key` (required),
+`wifi_link_private_key_password`, `wifi_link_domain_suffix_match` (expected
+RADIUS server name), `wifi_link_metric`, `wifi_link_table` (policy routing
+table and rule priority, default 600).
+
+Paste the certificates and the key as PEM: the file as it is, from the
+`-----BEGIN` line to the `-----END` line. The fields are one line (Home
+Assistant has no multi-line text box for add-on options), so the line breaks
+disappear when pasted; that is expected, the add-on restores them. An
+encrypted key must be PKCS#8 (`-----BEGIN ENCRYPTED PRIVATE KEY-----`;
+`openssl pkcs8 -topk8`). The options are in Home Assistant backups; protect
+them (the key stays encrypted with its password).
+
 ## Troubleshooting
 
 - **No results at the SINDAN server** — check `url_sindan` and that the host
   reaches it; files waiting in `/data/log` are listed with `verbose`.
 - **`interface ... not found`** — set `devname` (`ip link` on the host).
+- **Wi-Fi link not up** — the log lines starting with `[wifi-link]` show the
+  option errors, the association and the lease.
 - **No speedtest metrics** — `metrics` on, and `st_interval` passed since the
   last test; the perfSONAR Testpoint add-on must be running to serve them.

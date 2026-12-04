@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- Measurement Wi-Fi link (EAP-TLS): `wifi_link` and `wifi_link_*` options,
+  certificates and key as pasted PEM. SINDAN then diagnoses that link
+  (IFTYPE Wi-Fi) with its tests bound to it, as it is not the default route,
+  and with the link's own name servers and DHCP lease (sindan-client
+  577eed2: BIND_DEVNAME, NAMESERVERS_FILE, DHCP4_LEASE_FILE). Same scripts as
+  the perfSONAR Testpoint add-on's Wi-Fi link; `host_dbus`, `timeout: 60`.
+- Option names and descriptions (translations/en.yaml).
+
 ## 0.4.0
 
 - sindan-client is built into the image at a fixed commit (b09cfd9, branch

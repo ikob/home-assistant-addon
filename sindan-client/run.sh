@@ -61,18 +61,46 @@ else
   rm -f "${METRICS_DIR}/sindan_speedtest.prom"
 fi
 
+# Measurement Wi-Fi link (EAP-TLS): SINDAN then diagnoses that link. It is
+# not the default route, so the tests are bound to it (BIND_DEVNAME), and the
+# name servers and DHCP lease come from its DHCP client.
+if bashio::config.true 'wifi_link'; then
+  WL_IF="$(bashio::config 'wifi_link_interface' 'wlan0')"
+  set_conf IFTYPE Wi-Fi
+  set_conf DEVNAME "${WL_IF}"
+  set_conf BIND_DEVNAME yes
+  set_conf NAMESERVERS_FILE /run/wifi-link/resolv.conf
+  set_conf DHCP4_LEASE_FILE /run/wifi-link/dhcp4.lease
+  bashio::log.info "wifi_link: SINDAN diagnoses ${WL_IF} (IFTYPE Wi-Fi, tests bound to it); iftype/devname options are not used"
+else
+  set_conf BIND_DEVNAME no
+  set_conf NAMESERVERS_FILE ""
+  set_conf DHCP4_LEASE_FILE ""
+fi
+# Settings of the link (shared script with the perfSONAR Testpoint add-on);
+# with wifi_link off it only hands the interface back if needed.
+/usr/local/bin/wifi-link-config.sh
+DEVNAME_EFF="$(sed -n "s/^readonly DEVNAME=//p" "${CONF}")"
+IFTYPE_EFF="$(sed -n "s/^readonly IFTYPE=//p" "${CONF}")"
+
 # Logs not yet sent survive a restart.
 mkdir -p /data/log
 rm -rf "${SINDAN}/log"
 ln -s /data/log "${SINDAN}/log"
 
-if [ ! -d "/sys/class/net/$(bashio::config 'devname')" ]; then
-  bashio::log.warning "interface $(bashio::config 'devname') not found (option devname; wired Raspberry Pi: end0)"
+if [ ! -d "/sys/class/net/${DEVNAME_EFF}" ]; then
+  bashio::log.warning "interface ${DEVNAME_EFF} not found (option devname; wired Raspberry Pi: end0)"
 fi
-bashio::log.info "IFTYPE=$(bashio::config 'iftype') DEVNAME=$(bashio::config 'devname') WLAN_SCAN_DEVNAME=$(bashio::config 'wlan_scan_devname' '')"
+bashio::log.info "IFTYPE=${IFTYPE_EFF} DEVNAME=${DEVNAME_EFF} WLAN_SCAN_DEVNAME=$(bashio::config 'wlan_scan_devname' '')"
 bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s extra=$(bashio::config 'st_extra_devnames' ''), metrics=$(bashio::config 'metrics') (${METRICS_DIR})"
 bashio::log.info "upload to $(bashio::config 'url_sindan')"
 
+# The Wi-Fi link, restarted if wpa_supplicant or udhcpc dies (exit 1); it
+# exits 0 when disabled.
+( while true; do
+    /usr/local/bin/wifi-link.sh && break
+    sleep 10
+  done ) &
 /app/sindan-loop.sh &
 /app/sendlog-loop.sh &
 wait
