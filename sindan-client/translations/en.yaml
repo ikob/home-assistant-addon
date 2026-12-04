@@ -43,7 +43,7 @@ configuration:
     description: Host whose SSH host key is checked over IPv6 (<host> or <host>_<keytype>).
   verbose:
     name: Verbose
-    description: Show every measurement in the add-on log (default: only errors).
+    description: "Show every measurement in the add-on log (default: only errors)."
   wifi_link:
     name: Wi-Fi measurement link
     description: >-

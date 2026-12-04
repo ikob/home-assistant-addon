@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.6
+
+- translations/en.yaml did not parse (an unquoted ": " in a description), so
+  the configuration page showed the raw option names; fixed.
+
 ## 0.5.5
 
 - With the Wi-Fi link, a link that gets no DHCP lease is diagnosed as an
