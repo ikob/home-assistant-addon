@@ -60,7 +60,7 @@ Show the measurement output in the add-on log (default off: only errors).
 ## Measurement Wi-Fi link (EAP-TLS)
 
 With `wifi_link` on, the add-on associates `wifi_link_interface` (default
-`wlan0`) with an 802.1X (EAP-TLS) network and SINDAN diagnoses that link
+`wlan0`) with an 802.1X network (EAP-TLS, or PEAP with `wifi_link_eap`) and SINDAN diagnoses that link
 instead of `iftype`/`devname`. The link never becomes the host's default
 route (wired stays preferred: route metric `wifi_link_metric`, default 600),
 so the tests are bound to it (`BIND_DEVNAME`: ping, traceroute, curl and the
@@ -76,8 +76,12 @@ of the perfSONAR Testpoint add-on: switch it on in only one of the two for
 the same interface, and not on the interface Home Assistant itself uses.
 
 Settings (shown under **Show unused optional configuration options**):
-`wifi_link_ssid`, `wifi_link_identity`, `wifi_link_ca_cert`,
-`wifi_link_client_cert`, `wifi_link_private_key` (required),
+`wifi_link_eap` (`TLS`, default, or `PEAP`), `wifi_link_ssid`,
+`wifi_link_identity`, `wifi_link_ca_cert` (required); for EAP-TLS
+`wifi_link_client_cert`, `wifi_link_private_key` (required); for PEAP
+(MSCHAPv2, e.g. eduroam) `wifi_link_password` and
+`wifi_link_domain_suffix_match` (required: the TLS tunnel to the RADIUS
+server is all that protects the password), `wifi_link_anonymous_identity`;
 `wifi_link_private_key_password`, `wifi_link_domain_suffix_match` (expected
 RADIUS server name), `wifi_link_metric`, `wifi_link_table` (policy routing
 table and rule priority, default 600).

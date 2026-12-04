@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2
+
+- Wi-Fi link: PEAP (MSCHAPv2, e.g. eduroam) besides EAP-TLS:
+  `wifi_link_eap` (TLS default, or PEAP), `wifi_link_password`,
+  `wifi_link_anonymous_identity`. PEAP requires the CA certificate and
+  `wifi_link_domain_suffix_match`, so the password only goes to the right
+  RADIUS server.
+
 ## 0.5.1
 
 - Only the add-on that released the Wi-Fi link's interface from
