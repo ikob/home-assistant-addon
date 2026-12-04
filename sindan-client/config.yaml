@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.5.3"
+version: "0.5.4"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -52,7 +52,7 @@ schema:
   wifi_link: bool
   wifi_link_interface: "str?"
   wifi_link_ssid: "str?"
-  wifi_link_eap: "list(TLS|PEAP)?"
+  wifi_link_security: "list(EAP-TLS|PEAP|PSK)?"
   wifi_link_identity: "str?"
   wifi_link_anonymous_identity: "str?"
   wifi_link_password: "password?"
