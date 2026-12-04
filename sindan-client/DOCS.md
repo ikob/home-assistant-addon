@@ -59,10 +59,10 @@ Show the measurement output in the add-on log (default off: only errors).
 
 ## Measurement Wi-Fi link (EAP-TLS)
 
-With `wifi_link` on, the add-on associates `wifi_link_interface` (default
-`wlan0`) with a WPA network (`wifi_link_security`: EAP-TLS, PEAP or PSK) and SINDAN diagnoses that link
+With `wifi_link` on, the add-on associates the interface (Advanced, default
+`wlan0`) with a WPA network (Security: EAP-TLS, PEAP or PSK) and SINDAN diagnoses that link
 instead of `iftype`/`devname`. The link never becomes the host's default
-route (wired stays preferred: route metric `wifi_link_metric`, default 600),
+route (wired stays preferred: route metric (Advanced), default 600),
 so the tests are bound to it (`BIND_DEVNAME`: ping, traceroute, curl and the
 speedtest on the interface, DNS and port checks from its address; the SSH
 host key check cannot be bound and follows the routing table). The name
@@ -75,28 +75,38 @@ and handed back when it stops. The mechanism is the same as the Wi-Fi link
 of the perfSONAR Testpoint add-on: switch it on in only one of the two for
 the same interface, and not on the interface Home Assistant itself uses.
 
-Settings (shown under **Show unused optional configuration options**):
-`wifi_link_security` (dropdown: `EAP-TLS`, default, `PEAP` or `PSK`),
-`wifi_link_ssid`; for PSK (WPA2-Personal) only `wifi_link_password` (the
-passphrase, 8-63 characters or 64 hex digits); for EAP-TLS and PEAP
-`wifi_link_identity`, `wifi_link_ca_cert` (required); for EAP-TLS
-`wifi_link_client_cert`, `wifi_link_private_key` (required); for PEAP
-(MSCHAPv2, e.g. eduroam) `wifi_link_password` and
-`wifi_link_domain_suffix_match` (required: the TLS tunnel to the RADIUS
-server is all that protects the password), `wifi_link_anonymous_identity`;
-`wifi_link_private_key_password`, `wifi_link_domain_suffix_match` (expected
-RADIUS server name), `wifi_link_metric`, `wifi_link_table` (policy routing
-table and rule priority, default 600).
+The main settings are `wifi_link` (on/off), **Security**
+(`wifi_link_security`, radio buttons: `EAP-TLS` default, `PEAP`, `PSK`) and
+**SSID** (`wifi_link_ssid`). Below them is one collapsible section per
+method; only the section of the selected method is read, the others are
+ignored (the form cannot disable them; the log says which were ignored).
 
-Paste the certificates and the key as PEM: the file as it is, from the
-`-----BEGIN` line to the `-----END` line. The fields are one line (Home
-Assistant has no multi-line text box for add-on options), so the line breaks
-disappear when pasted; that is expected, the add-on restores them. A
-binary (DER) `.cer` must be converted first:
-`openssl x509 -inform der -in file.cer`. An
-encrypted key must be PKCS#8 (`-----BEGIN ENCRYPTED PRIVATE KEY-----`;
-`openssl pkcs8 -topk8`). The options are in Home Assistant backups; protect
-them (the key stays encrypted with its password).
+- **EAP-TLS settings** (`wifi_link_eap_tls`): identity, CA certificate,
+  client certificate, private key (all required), private key password,
+  RADIUS server name (`domain_suffix_match`).
+- **PEAP settings** (`wifi_link_peap`, MSCHAPv2, e.g. eduroam): user name,
+  password, CA certificate and RADIUS server name (all required: the TLS
+  tunnel to the RADIUS server is all that protects the password), optional
+  outer identity.
+- **PSK settings** (`wifi_link_psk`, WPA2-Personal): passphrase (8-63
+  characters, or 64 hex digits).
+- **Advanced** (`wifi_link_advanced`): interface (default `wlan0`; not the
+  interface Home Assistant itself uses), route metric (default 600, above the
+  wired route) and routing table / rule priority of the source rule (default
+  600).
+
+Certificates and keys are pasted as PEM: the file as it is, from the
+`-----BEGIN` line to the `-----END` line. The fields are one line (no
+multi-line text box), so the line breaks disappear when pasted; the add-on
+restores them. A binary (DER) `.cer` must be converted first
+(`openssl x509 -inform der -in file.cer`); an encrypted key must be PKCS#8
+(`-----BEGIN ENCRYPTED PRIVATE KEY-----`; `openssl pkcs8 -topk8`). Key fields
+are masked. The settings are included in Home Assistant backups; protect
+them.
+
+Settings from versions before 0.1.24 (Testpoint) / 0.6.0 (SINDAN Client)
+with flat names (`wifi_link_identity`, `wifi_link_ca_cert`, ...) are still
+read when the section field is empty.
 
 ## Troubleshooting
 

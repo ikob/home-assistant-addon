@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.5.6"
+version: "0.6.0"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -35,6 +35,28 @@ options:
   st_extra_devnames: ""
   metrics: true
   wifi_link: false
+  wifi_link_security: EAP-TLS
+  wifi_link_ssid: ""
+  wifi_link_eap_tls:
+    identity: ""
+    ca_cert: ""
+    client_cert: ""
+    private_key: ""
+    private_key_password: ""
+    domain_suffix_match: ""
+  wifi_link_peap:
+    identity: ""
+    anonymous_identity: ""
+    password: ""
+    ca_cert: ""
+    domain_suffix_match: ""
+  wifi_link_psk:
+    passphrase: ""
+  wifi_link_advanced:
+    interface: wlan0
+    metric: 600
+    table: 600
+
 schema:
   url_campaign: url
   url_sindan: url
@@ -50,16 +72,24 @@ schema:
   st_extra_devnames: "str?"
   metrics: bool
   wifi_link: bool
-  wifi_link_interface: "str?"
+  wifi_link_security: list(EAP-TLS|PEAP|PSK)
   wifi_link_ssid: "str?"
-  wifi_link_security: "list(EAP-TLS|PEAP|PSK)?"
-  wifi_link_identity: "str?"
-  wifi_link_anonymous_identity: "str?"
-  wifi_link_password: "password?"
-  wifi_link_ca_cert: "str?"
-  wifi_link_client_cert: "str?"
-  wifi_link_private_key: "password?"
-  wifi_link_private_key_password: "password?"
-  wifi_link_domain_suffix_match: "str?"
-  wifi_link_metric: "int(1,)?"
-  wifi_link_table: "int(1,)?"
+  wifi_link_eap_tls:
+    identity: "str?"
+    ca_cert: "str?"
+    client_cert: "str?"
+    private_key: "password?"
+    private_key_password: "password?"
+    domain_suffix_match: "str?"
+  wifi_link_peap:
+    identity: "str?"
+    anonymous_identity: "str?"
+    password: "password?"
+    ca_cert: "str?"
+    domain_suffix_match: "str?"
+  wifi_link_psk:
+    passphrase: "password?"
+  wifi_link_advanced:
+    interface: "str?"
+    metric: "int(1,)?"
+    table: "int(1,)?"

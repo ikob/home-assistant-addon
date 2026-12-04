@@ -65,7 +65,7 @@ fi
 # not the default route, so the tests are bound to it (BIND_DEVNAME), and the
 # name servers and DHCP lease come from its DHCP client.
 if bashio::config.true 'wifi_link'; then
-  WL_IF="$(bashio::config 'wifi_link_interface' 'wlan0')"
+  WL_IF="$(jq -r '(.wifi_link_advanced.interface // .wifi_link_interface // "") | if . == "" then "wlan0" else . end' /data/options.json)"
   set_conf IFTYPE Wi-Fi
   set_conf DEVNAME "${WL_IF}"
   set_conf BIND_DEVNAME yes

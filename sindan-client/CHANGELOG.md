@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+- Wi-Fi link settings in collapsible sections: Security (radio buttons
+  EAP-TLS / PEAP / PSK) and SSID, then one section per method
+  (`wifi_link_eap_tls`, `wifi_link_peap`, `wifi_link_psk`) and Advanced
+  (`wifi_link_advanced`: interface, route metric, routing table). Only the
+  section of the selected method is read; the log names the ignored ones.
+  The flat options of earlier versions are still read while the section
+  fields are empty.
+
 ## 0.5.6
 
 - translations/en.yaml did not parse (an unquoted ": " in a description), so
