@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.6.0"
+version: "0.7.0"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -16,8 +16,8 @@ host_dbus: true
 # Seconds Supervisor waits on stop: the Wi-Fi link hands the interface back
 # to NetworkManager (HA default 10).
 timeout: 60
-# /share/sindan/metrics: Prometheus textfile metrics, read by the node_exporter
-# of the perfSONAR Testpoint add-on (pulled by the archive with its host metrics).
+# /share/sindan/speedtest-raw: raw speedtest documents (one JSON file per test),
+# shipped to the archive by the perfSONAR Testpoint add-on (speedtest_push).
 map:
   - share:rw
 options:
@@ -33,7 +33,6 @@ options:
   st_srvs: "https://api.inonius.net/"
   st_interval: 3600
   st_extra_devnames: ""
-  metrics: true
   wifi_link: false
   wifi_link_security: EAP-TLS
   wifi_link_ssid: ""
@@ -70,7 +69,8 @@ schema:
   st_srvs: str
   st_interval: "int(0,)"
   st_extra_devnames: "str?"
-  metrics: bool
+  # obsolete (0.7.0): the speedtest is kept as raw documents only; ignored
+  metrics: "bool?"
   wifi_link: bool
   wifi_link_security: list(EAP-TLS|PEAP|PSK)
   wifi_link_ssid: "str?"

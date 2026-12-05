@@ -25,10 +25,10 @@ configuration:
     name: Extra speedtest interfaces
     description: >-
       Optional, comma separated. The same endpoints measured bound to these
-      interfaces too (metrics only).
+      interfaces too.
   metrics:
-    name: Metrics
-    description: Write the speedtest metrics to /share/sindan/metrics.
+    name: Metrics (obsolete)
+    description: Ignored since 0.7.0; the speedtest is kept as raw documents only.
   url_sindan:
     name: Result upload URL
     description: SINDAN server (fluentd) that receives the results.

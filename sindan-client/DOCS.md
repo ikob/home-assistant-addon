@@ -3,10 +3,13 @@
 Runs the [SINDAN](https://www.sindan-net.com) client on the Home Assistant
 host: `sindan.sh` diagnoses the network every 180 s (datalink to
 application layer) and `sendlog.sh` uploads the results to the SINDAN server
-every 300 s. The iNonius speedtest runs at most once per `st_interval`; its
-results are also written as Prometheus textfile metrics to
-`/share/sindan/metrics`, where the perfSONAR Testpoint add-on's node_exporter
-serves them with the host metrics.
+every 300 s. The iNonius speedtest runs at most once per `st_interval`; each
+test (failed attempts too) is also kept as a raw document in
+`/share/sindan/speedtest-raw`: the result, its labels and the byte-count
+windows of the download/upload (the time at every 10 MiB over all streams,
+recorded by the ant fork of inonius_v3cli). The perfSONAR Testpoint add-on
+ships them to the archive (option `speedtest_push`), whose SINDAN speedtest
+dashboards and alerts read them. Files older than 7 days are removed.
 
 The client is built into the image (sindan-client commit in the start-up log
 line); a start does not need GitHub.
@@ -40,11 +43,12 @@ last test is kept in `/data`, so a restart does not trigger an extra test.
 
 ### `st_extra_devnames`
 Optional. Interfaces (comma separated, e.g. `wlan0`) on which the same
-endpoints are measured right after, bound to the interface. Metrics only
-(label `interface`, with SSID/BSSID and link rates for Wi-Fi).
+endpoints are measured right after, bound to the interface. Raw documents
+only (label `interface`, with SSID/BSSID and link rates for Wi-Fi).
 
 ### `metrics`
-Write `/share/sindan/metrics/sindan_speedtest.prom` (default on).
+Obsolete since 0.7.0 and ignored: the speedtest is no longer written as
+textfile metrics (`/share/sindan/metrics/sindan_speedtest.prom` is removed).
 
 ### `url_sindan` / `url_campaign`
 Upload URLs of the SINDAN server (fluentd). Defaults: the SINDAN project's.
@@ -115,5 +119,6 @@ read when the section field is empty.
 - **`interface ... not found`** — set `devname` (`ip link` on the host).
 - **Wi-Fi link not up** — the log lines starting with `[wifi-link]` show the
   option errors, the association and the lease.
-- **No speedtest metrics** — `metrics` on, and `st_interval` passed since the
-  last test; the perfSONAR Testpoint add-on must be running to serve them.
+- **No speedtests at the archive** — `st_interval` passed since the last test
+  (files in `/share/sindan/speedtest-raw`), and the perfSONAR Testpoint
+  add-on running with `speedtest_push` on.

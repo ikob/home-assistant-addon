@@ -5,10 +5,12 @@ ARG BUILD_ARCH
 # sindan-client (github.com/ikob/sindan-client, branch ant) and the iNonius
 # speedtest CLI are fixed at build time: a new commit reaches the sensors only
 # with a new add-on version, and a start needs no GitHub.
-ARG SINDAN_REF=e56918cb633edfb5f70319dc68cac3dcdf1dffc1
-ARG V3CLI_VERSION=v0.0.8
-ARG V3CLI_SHA256_aarch64=3183a349b5dc4b4f48c420eea205f74bc00944ec6ae20173f06f51e34256fbc2
-ARG V3CLI_SHA256_amd64=e37f429ae7b0592ed38e23af1d61b9372f9ebf5d2414a62a6eeab069a751ba41
+ARG SINDAN_REF=e8ad8dfa438ef436030dd9d66c46f033f1f34995
+# iNonius v3cli with byte-count windows of the download/upload (ant fork,
+# ikob/v3cli v0.0.8-ant.1; upstream inonius/v3cli v0.0.8 plus --window-bytes)
+ARG V3CLI_URL=https://github.com/ikob/v3cli/releases/download/v0.0.8-ant.1
+ARG V3CLI_SHA256_aarch64=03f63301cf82e34c5c9c44e91ffbdfac26c87ad74da3a94320dea8b6f9bd7ced
+ARG V3CLI_SHA256_amd64=30c0b825589a2345e3c86ffb8b17f7462f78d43a81982bd271ad5cf60bc0d909
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -55,7 +57,7 @@ RUN mkdir -p /app \
     esac \
  && mkdir -p /app/sindan-client/linux/bin \
  && curl -fsSL -o /app/sindan-client/linux/bin/inonius_v3cli \
-    "https://github.com/inonius/v3cli/releases/download/${V3CLI_VERSION}/inonius_v3cli-linux-${v3}" \
+    "${V3CLI_URL}/inonius_v3cli-linux-${v3}" \
  && echo "${sum}  /app/sindan-client/linux/bin/inonius_v3cli" | sha256sum -c - \
  && chmod +x /app/sindan-client/linux/bin/inonius_v3cli
 

@@ -6,6 +6,7 @@
 SINDAN=/app/sindan-client/linux
 CONF="${SINDAN}/sindan.conf"
 METRICS_DIR=/share/sindan/metrics
+RAW_DIR=/share/sindan/speedtest-raw
 
 bashio::log.info "SINDAN client $(cat /app/sindan-client/common/VERSION 2>/dev/null || echo '?')" \
                  "(sindan-client $(cut -c1-12 /app/sindan-client/REF 2>/dev/null || echo '?'))"
@@ -45,7 +46,7 @@ set_conf WLAN_SCAN_DEVNAME "$(bashio::config 'wlan_scan_devname' '')"
 set_conf DO_SPEEDTEST "$(bashio::config.true 'do_speedtest' && echo yes || echo no)"
 set_conf ST_SRVS "$(bashio::config 'st_srvs')"
 set_conf ST_INTERVAL "$(bashio::config 'st_interval')"
-# Also measure the ST_SRVS bound to these interfaces (metrics only).
+# Also measure the ST_SRVS bound to these interfaces.
 set_conf ST_EXTRA_DEVNAMES "$(bashio::config 'st_extra_devnames' '')"
 # Wi-Fi locks shared with the perfSONAR Testpoint add-on's Wi-Fi exporter:
 # scans and Wi-Fi speedtests on one radio never overlap.
@@ -53,13 +54,15 @@ mkdir -p /share/sindan/lock
 set_conf WLAN_LOCK_DIR /share/sindan/lock
 # Persistent, so an add-on restart does not trigger an extra speedtest.
 set_conf ST_STAMPFILE /data/sindan_speedtest.stamp
-if bashio::config.true 'metrics'; then
-  mkdir -p "${METRICS_DIR}"
-  set_conf PROM_TEXTFILE_DIR "${METRICS_DIR}"
-else
-  set_conf PROM_TEXTFILE_DIR ""
-  rm -f "${METRICS_DIR}/sindan_speedtest.prom"
-fi
+# The speedtest is kept as raw documents only (result, labels, byte-count
+# windows; failed attempts too), shipped by the perfSONAR Testpoint add-on
+# (speedtest_push) to the archive's sindan_speedtest_raw. No textfile
+# metrics: the archive's dashboards and alerts read the raw documents.
+mkdir -p "${RAW_DIR}"
+set_conf ST_RAW_DIR "${RAW_DIR}"
+set_conf ST_RAW_KEEP_DAYS 7
+set_conf PROM_TEXTFILE_DIR ""
+rm -f "${METRICS_DIR}/sindan_speedtest.prom"
 
 # Measurement Wi-Fi link (EAP-TLS): SINDAN then diagnoses that link. It is
 # not the default route, so the tests are bound to it (BIND_DEVNAME), and the
@@ -92,7 +95,7 @@ if [ ! -d "/sys/class/net/${DEVNAME_EFF}" ]; then
   bashio::log.warning "interface ${DEVNAME_EFF} not found (option devname; wired Raspberry Pi: end0)"
 fi
 bashio::log.info "IFTYPE=${IFTYPE_EFF} DEVNAME=${DEVNAME_EFF} WLAN_SCAN_DEVNAME=$(bashio::config 'wlan_scan_devname' '')"
-bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s extra=$(bashio::config 'st_extra_devnames' ''), metrics=$(bashio::config 'metrics') (${METRICS_DIR})"
+bashio::log.info "speedtest=$(bashio::config 'do_speedtest') every >=$(bashio::config 'st_interval')s extra=$(bashio::config 'st_extra_devnames' ''), raw documents in ${RAW_DIR}"
 bashio::log.info "upload to $(bashio::config 'url_sindan')"
 
 # The Wi-Fi link, restarted if wpa_supplicant or udhcpc dies (exit 1); it

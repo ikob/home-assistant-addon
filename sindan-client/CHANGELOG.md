@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0
+
+- The speedtest is kept as raw documents only: one JSON file per test and IP
+  version in `/share/sindan/speedtest-raw` (result, labels, byte-count
+  windows; a failed attempt is one document with `result.success` false),
+  shipped by the perfSONAR Testpoint add-on (0.1.25, `speedtest_push`) to the
+  archive's `sindan_speedtest_raw`. No more `sindan_speedtest.prom`; the
+  `metrics` option is obsolete and ignored.
+- inonius_v3cli: the ant fork (ikob/v3cli v0.0.8-ant.1), which records the
+  byte-count windows.
+- sindan-client e8ad8df.
+
 ## 0.6.0
 
 - Wi-Fi link settings in collapsible sections: Security (radio buttons
