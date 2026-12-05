@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.7.4"
+version: "0.7.5"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:

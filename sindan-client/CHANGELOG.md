@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.5
+
+- inonius_v3cli v0.0.8-ant.4: POST records with connections identified by
+  the connection itself and the start when a POST gets its connection.
+- Raw speedtests get link_after, the Wi-Fi link right after the test (the
+  idle rates before it understate the link). sindan-client 9eaef8e.
+
 ## 0.7.4
 
 - `st_window_bytes` (default `1048576 wlan0=262144`): byte-count windows per
