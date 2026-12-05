@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3
+
+- inonius_v3cli v0.0.8-ant.3: every upload POST is recorded (connection,
+  start, response, bytes), from which the archive computes the upload
+  exactly (100 ms bins); TCP_NOTSENT_LOWAT no longer set.
+
 ## 0.7.2
 
 - inonius_v3cli v0.0.8-ant.2: TCP_NOTSENT_LOWAT (128 KiB) on the speedtest

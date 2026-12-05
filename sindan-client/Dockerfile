@@ -7,11 +7,11 @@ ARG BUILD_ARCH
 # with a new add-on version, and a start needs no GitHub.
 ARG SINDAN_REF=efbb0418d49bfe7d86aeee10dac213aba87a82e6
 # iNonius v3cli with byte-count windows of the download/upload (ant fork,
-# ikob/v3cli v0.0.8-ant.2; upstream inonius/v3cli v0.0.8 plus --window-bytes
-# and TCP_NOTSENT_LOWAT on the speedtest sockets, --notsent-lowat)
-ARG V3CLI_URL=https://github.com/ikob/v3cli/releases/download/v0.0.8-ant.2
-ARG V3CLI_SHA256_aarch64=af1e13a8583e03474a7694234bc8d78da49bece0d9a8de3aa167cb7261eae7b8
-ARG V3CLI_SHA256_amd64=11e6a00d420024db7398e3db1f80d860f15bce069a64dec7cc346500df70e5ed
+# ikob/v3cli v0.0.8-ant.3; upstream inonius/v3cli v0.0.8 plus --window-bytes
+# and the record of every upload POST, windows.upload.posts)
+ARG V3CLI_URL=https://github.com/ikob/v3cli/releases/download/v0.0.8-ant.3
+ARG V3CLI_SHA256_aarch64=08a2d0f6cb52c4245e6ca097296888deb7ee3d0810f7ff51af6312156a00700c
+ARG V3CLI_SHA256_amd64=533c6523bfe358361fc69554b5aa993f89d5f5f8d7e3f9128ae061b0273dff95
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
