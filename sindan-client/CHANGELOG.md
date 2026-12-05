@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2
+
+- inonius_v3cli v0.0.8-ant.2: TCP_NOTSENT_LOWAT (128 KiB) on the speedtest
+  sockets, so the upload windows follow the network rather than the send
+  buffer (1G: window median 883-1029 instead of 1279-1871 Mbit/s).
+
 ## 0.7.1
 
 - Byte-count windows of 1 MiB (sindan-client efbb041, ST_WINDOW_BYTES
