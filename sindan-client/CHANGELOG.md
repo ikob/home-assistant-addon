@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+
+- Byte-count windows of 1 MiB (sindan-client efbb041, ST_WINDOW_BYTES
+  default), not 10 MiB: enough windows per test on Wi-Fi.
+
 ## 0.7.0
 
 - The speedtest is kept as raw documents only: one JSON file per test and IP
