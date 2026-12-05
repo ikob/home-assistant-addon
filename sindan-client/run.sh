@@ -61,6 +61,9 @@ set_conf ST_STAMPFILE /data/sindan_speedtest.stamp
 mkdir -p "${RAW_DIR}"
 set_conf ST_RAW_DIR "${RAW_DIR}"
 set_conf ST_RAW_KEEP_DAYS 7
+# Byte-count windows: a default and <interface>=<bytes>; smaller on Wi-Fi so
+# a window stays under the archive's 100 ms bins (256 KiB: ~55 ms at 38 Mbit/s).
+set_conf ST_WINDOW_BYTES "$(bashio::config 'st_window_bytes' '1048576 wlan0=262144')"
 set_conf PROM_TEXTFILE_DIR ""
 rm -f "${METRICS_DIR}/sindan_speedtest.prom"
 

@@ -1,5 +1,5 @@
 name: SINDAN-client
-version: "0.7.3"
+version: "0.7.4"
 slug: sindan-client
 description: Home Assistant Add-on for SINDAN-client
 arch:
@@ -33,6 +33,7 @@ options:
   st_srvs: "https://api.inonius.net/"
   st_interval: 3600
   st_extra_devnames: ""
+  st_window_bytes: "1048576 wlan0=262144"
   wifi_link: false
   wifi_link_security: EAP-TLS
   wifi_link_ssid: ""
@@ -69,6 +70,7 @@ schema:
   st_srvs: str
   st_interval: "int(0,)"
   st_extra_devnames: "str?"
+  st_window_bytes: "str?"
   # obsolete (0.7.0): the speedtest is kept as raw documents only; ignored
   metrics: "bool?"
   wifi_link: bool

@@ -26,6 +26,12 @@ configuration:
     description: >-
       Optional, comma separated. The same endpoints measured bound to these
       interfaces too.
+  st_window_bytes:
+    name: Speedtest window bytes
+    description: >-
+      Byte-count windows of the speedtest raw documents: a default and
+      interface=bytes pairs, e.g. "1048576 wlan0=262144". A window should last
+      well under 100 ms (the archive's bins).
   metrics:
     name: Metrics (obsolete)
     description: Ignored since 0.7.0; the speedtest is kept as raw documents only.

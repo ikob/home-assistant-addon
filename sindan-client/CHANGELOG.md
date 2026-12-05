@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.4
+
+- `st_window_bytes` (default `1048576 wlan0=262144`): byte-count windows per
+  interface, 256 KiB on Wi-Fi so that a window stays under the archive's
+  100 ms bins (sindan-client d3e7356, ST_WINDOW_BYTES).
+
 ## 0.7.3
 
 - inonius_v3cli v0.0.8-ant.3: every upload POST is recorded (connection,

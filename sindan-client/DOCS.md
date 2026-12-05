@@ -46,6 +46,13 @@ Optional. Interfaces (comma separated, e.g. `wlan0`) on which the same
 endpoints are measured right after, bound to the interface. Raw documents
 only (label `interface`, with SSID/BSSID and link rates for Wi-Fi).
 
+### `st_window_bytes`
+Size of the byte-count windows in the raw speedtests: a default and
+`<interface>=<bytes>` pairs (default `1048576 wlan0=262144`). The archive
+evaluates the speedtests in 100 ms bins; a window should last well under that
+(1 MiB is 9 ms at 1 Gbit/s, but 220 ms at 38 Mbit/s, hence 256 KiB on Wi-Fi).
+Only the resolution of the raw data; the measurement (iNonius) is the same.
+
 ### `metrics`
 Obsolete since 0.7.0 and ignored: the speedtest is no longer written as
 textfile metrics (`/share/sindan/metrics/sindan_speedtest.prom` is removed).
